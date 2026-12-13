@@ -44,8 +44,8 @@
 | Visitor actions | Call, email, fill in a contact form, request a quotation |
 | Phone and WhatsApp | 0111429478. WhatsApp link: `https://wa.me/254111429478` |
 | Email | `businessdevelopment@narrisinternational.com` — **unconfirmed**, depends on domain setup |
-| Colours | Dark Azure `#162b3a`, Warm Light `#ebe6e4` (client calls it "Light Orange"), White `#ffffff` |
-| Logo | Supplied via Google Drive (not yet downloaded). Use a text wordmark placeholder until then |
+| Colours | **Rebrand (Dec 2026):** Yellow `#FFE500`, Black `#000000`, Red `#EF252B` (client identity board, `Brand_Identity_Board.png`). Replaces Dark Azure / Warm Light |
+| Logo | New mark supplied (`naris-new-logo .png`): notched block with three rising squares. Traced as inline SVG, with a text wordmark beside it |
 | Not provided | Tagline, address, social accounts, operating hours, domain, team details, testimonials, case studies |
 
 ---
@@ -89,7 +89,7 @@ Services that are explicitly out of scope and must not appear: social media mana
 - Tailwind CLI: `npx tailwindcss -i ./src/input.css -o ./dist/styles.css --minify`, with a `tailwind.config.js` holding brand tokens. npm scripts: `dev` (watch), `build`, `validate`. Commit the built CSS so the site opens without a build step.
 - Animation: CSS transitions and keyframes, IntersectionObserver for reveals, SVG/SMIL or Web Animations API for the slide 1 motif. No heavy libraries. A ~3KB gesture helper is allowed only if hand-written swipe proves unreliable.
 - Shared header and footer injected by `/js/components.js` into `#site-header` and `#site-footer`, with a `<noscript>` fallback nav so pages stay readable without JS.
-- Fonts: Fraunces or Cormorant Garamond (headlines) and Inter (body). Preconnect, `display=swap`.
+- Fonts: Inter for headlines and body. Preconnect, `display=swap`.
 - Folder structure:
   ```
   /index.html /about.html /services.html /team.html /testimonials.html /faqs.html
@@ -112,9 +112,9 @@ Services that are explicitly out of scope and must not appear: social media mana
 
 **Brand traits (from the Concept document):** intelligent, quietly authoritative, precise, composed, global, human-centred, trusted, refined, structured.
 
-**Palette:** Dark Azure `#162b3a` (primary, dark bands, text), Warm Light `#ebe6e4` (soft background), White. Add **one** muted accent (desaturated copper or soft teal) for CTAs and highlights. Check WCAG AA on every pairing.
+**Palette:** Yellow `#FFE500` (hero, header, page headers), Black (text, dark bands), Red `#EF252B` (shapes and accents; `#D71920` for buttons so white text passes WCAG AA), white and an off-white for quiet sections. Never yellow text on a light ground. Motifs: squares from the logo and a red quarter circle. Where later sections say "Azure" (e.g. "Dark Azure band"), read "black".
 
-**Type and layout:** serif headlines, sans body, large type, short line lengths, generous whitespace, 12-column grid, one idea per section.
+**Type and layout:** Inter throughout (heavy, tight headlines), large type, short line lengths, generous whitespace, 12-column grid, one idea per section.
 
 **References:**
 - *Primary (client's picks):* **Untold Research** and **Motivaction International**: insight-led storytelling, human tone, clean layouts.

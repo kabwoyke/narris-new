@@ -70,19 +70,19 @@ export function initNetwork({ canvas, hero, hiddenOnSlide = 0 }) {
         const b = pts[j];
         const dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
         if (d2 < LINK * LINK) {
-          ctx.strokeStyle = `rgba(235,230,228,${(1 - Math.sqrt(d2) / LINK) * 0.22})`;
+          ctx.strokeStyle = `rgba(0,0,0,${(1 - Math.sqrt(d2) / LINK) * 0.14})`;
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         }
       }
       if (pointer.on) {
         const dx = a.x - pointer.x, dy = a.y - pointer.y, d2 = dx * dx + dy * dy;
         if (d2 < 170 * 170) {
-          ctx.strokeStyle = `rgba(235,230,228,${(1 - Math.sqrt(d2) / 170) * 0.5})`;
+          ctx.strokeStyle = `rgba(0,0,0,${(1 - Math.sqrt(d2) / 170) * 0.3})`;
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(pointer.x, pointer.y); ctx.stroke();
         }
       }
-      ctx.fillStyle = 'rgba(235,230,228,0.55)';
-      ctx.beginPath(); ctx.arc(a.x, a.y, 1.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(0,0,0,0.35)';
+      ctx.fillRect(a.x - 2, a.y - 2, 4, 4); // squares, echoing the logo
     }
   }
 

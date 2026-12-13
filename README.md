@@ -34,9 +34,8 @@ Home section copy (vision, mission, values, services, philosophy) is static HTML
 
 ### Swapping images and the logo
 - Hero photos are Unsplash placeholders in `config.images`. Point `src` at `/assets/images/your-file.jpg` (or any URL) and update `alt`. Unsplash URLs get `srcset` automatically; local files use the single `src`.
-- The header shows a white SVG lockup over the hero and, once the bar turns white, the image `assets/logo/narris-logo-nav.png` (cropped from the supplied logo; CSS swaps them on `data-solid`). To change it, replace that file (keep it cropped tight) and update `width`/`height` in `headerLogo` (`js/components.js`).
-- Social share image: `assets/images/og-image.png` (1200 x 630). Favicons: `favicon.ico` and `assets/icons/favicon-*.png`.
-- The logo mark in the footer and footer is an inline SVG traced from the supplied logo (`js/components.js` -> `logoMark`). Original files: `assets/logo/narris-logo.png` (transparent) and `assets/logo/narris-logo-bg.png` (warm background, used as the favicon for now).
+- The logo mark is an inline SVG traced from `naris-new-logo .png` (`js/components.js` -> `logoMark`). Blocks follow the text colour and the accent square is red (`--mark-accent`). PNG versions and favicons are in `assets/logo` and `assets/icons`.
+- Social share image: `assets/images/og-image.png` (1200 x 630). Favicon: `favicon.ico` and `assets/icons/favicon-*.png`.
 
 ### SEO and launch
 `npm run seo` writes a generated block (between `seo:start` and `seo:end`) into every page head: canonical URL, favicons, Open Graph, Twitter card, plus JSON-LD (Organization and ProfessionalService) on the home page. It also writes `sitemap.xml` and `robots.txt`. Titles and descriptions are read from each page, so edit them in the HTML and re-run. Pages with a `noindex` tag (NarGens until sign-off) and the `case-study.html` template stay out of the sitemap. When the domain is confirmed, change `site.url` and run `npm run seo`; `npm run validate` fails if a canonical or sitemap entry is stale.
@@ -51,7 +50,7 @@ The site is static and the built CSS is committed, so any static host works.
 After deploying, set the custom domain, update `site.url`, run `npm run seo` and redeploy. Bump `VERSION` in `sw.js` whenever the precached files change.
 
 ## Palette
-Dark Azure `#162b3a` is the primary colour (buttons, text, dark bands). Warm Light `#ebe6e4` is the soft background and the button colour on dark surfaces. White is the base. There is no separate accent colour; secondary tones are tints of azure (`azure-300`, `azure-600`). Tokens live in `tailwind.config.js`.
+Rebrand palette (`tailwind.config.js`): Yellow `#FFE500` (`sun`), Black (`ink`), Red `#EF252B` (`signal`; `signal-600` for buttons so white text passes WCAG AA), off-white (`paper`). Never put yellow text on a light ground.
 
 ## Hero slide 4 tagline options (client to choose)
 1. "Clarity creates trust." (provisional, from the client's philosophy)
@@ -82,7 +81,7 @@ D1 titles use the questionnaire wording, body copy uses the Concept wording. D2 
 Search the code for `TODO(client)`. The consolidated list is in `Claude.md` section 14 (email and domain, tagline, hero CTAs for slides 1 and 4, Gen Z scope, imagery direction, address/social/hours, team and testimonials, service one-liners, legal review, form endpoint).
 
 ## Notes
-- Fonts (Plus Jakarta Sans) load from Google Fonts with `display=swap`, non-blocking.
+- Fonts (Inter) load from Google Fonts with `display=swap`, non-blocking.
 - Motion respects `prefers-reduced-motion`: the carousel starts paused, Ken Burns and the network canvas are off, and the slide 1 motif shows its aligned static state.
 - The drifting-points canvas switches itself off on low-power devices, data-saver, or if frames drop.
 - Careers CV upload: the page caps files at 5 MB (`MAX_CV_BYTES` in `js/forms.js`). Check this against the limit of whichever form service is chosen (free plans are often smaller). With no endpoint set, the mailto fallback cannot attach files, so it asks the applicant to attach the CV.

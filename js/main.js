@@ -244,18 +244,18 @@ function renderStub() {
   if (!main) return;
   const c = config.contact;
   main.innerHTML = `
-    <section class="bg-azure pb-20 pt-40 text-white">
+    <section class="page-head bg-sun pb-20 pt-40 text-ink">
       <div class="container-x">
         <p class="eyebrow">In progress</p>
-        <h1 class="h-display mt-4 max-w-3xl !text-white">${main.dataset.stub}</h1>
+        <h1 class="h-display mt-4 max-w-3xl !text-ink">${main.dataset.stub}</h1>
         <p class="lead mt-6 max-w-xl">This page is being prepared. In the meantime, you are welcome to get in touch directly.</p>
       </div>
     </section>
     <section class="section">
       <div class="container-x grid gap-10 md:grid-cols-3">
-        <div><h2 class="font-serif text-xl">Call</h2><p class="mt-2"><a class="underline decoration-azure/40 underline-offset-4" href="tel:${c.phoneIntl}">${c.phone}</a></p></div>
-        <div><h2 class="font-serif text-xl">WhatsApp</h2><p class="mt-2"><a class="underline decoration-azure/40 underline-offset-4" target="_blank" rel="noopener" href="${c.whatsapp}">Start a chat</a></p></div>
-        <div><h2 class="font-serif text-xl">Email</h2><p class="mt-2 break-all"><a class="underline decoration-azure/40 underline-offset-4" href="mailto:${c.email}">${c.email}</a></p></div>
+        <div><h2 class="font-serif text-xl">Call</h2><p class="mt-2"><a class="underline decoration-ink/40 underline-offset-4" href="tel:${c.phoneIntl}">${c.phone}</a></p></div>
+        <div><h2 class="font-serif text-xl">WhatsApp</h2><p class="mt-2"><a class="underline decoration-ink/40 underline-offset-4" target="_blank" rel="noopener" href="${c.whatsapp}">Start a chat</a></p></div>
+        <div><h2 class="font-serif text-xl">Email</h2><p class="mt-2 break-all"><a class="underline decoration-ink/40 underline-offset-4" href="mailto:${c.email}">${c.email}</a></p></div>
       </div>
       <div class="container-x mt-12"><a class="link-arrow" href="${rel('/')}">Back to home</a></div>
     </section>`;
@@ -322,7 +322,7 @@ function initSocial() {
   const names = { linkedin: 'LinkedIn', x: 'X', instagram: 'Instagram', facebook: 'Facebook', youtube: 'YouTube' };
   const links = Object.entries(config.contact.social || {}).filter(([, url]) => url);
   if (!links.length) return;
-  box.querySelector('[data-social-list]').innerHTML = links.map(([k, url]) => `<a class="underline decoration-azure/40 underline-offset-4" target="_blank" rel="noopener" href="${url}">${names[k] || k}</a>`).join('');
+  box.querySelector('[data-social-list]').innerHTML = links.map(([k, url]) => `<a class="underline decoration-ink/40 underline-offset-4" target="_blank" rel="noopener" href="${url}">${names[k] || k}</a>`).join('');
   box.hidden = false;
 }
 initSocial();

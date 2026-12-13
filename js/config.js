@@ -190,7 +190,7 @@ export const config = {
       '1573497019940-1c28c88b4f3e', '1519389950473-47ba0277781c',
     ],
     // Home page section images (one per section, rendered by main.js into <figure data-section-img="key">).
-    // TODO(client): placeholders. Replace with supplied photography; keep calm, editorial, Azure/Warm-leaning.
+    // TODO(client): placeholders. Replace with supplied photography; keep calm, editorial, bright and natural.
     sections: {
       positioning: { src: unsplash('1573164574572-cb89e39749b4'), alt: 'A diverse group of professionals seated along a long boardroom table, in discussion.' },
       gap: { src: unsplash('1758876202980-0a28b744fb24'), alt: 'A Black woman and a white man talking through a laptop screen together at a desk.' },

@@ -25,20 +25,21 @@ const icon = {
   close: '<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>',
 };
 
-/** The logo mark (large square with a notch, plus a small square), traced from the supplied logo. */
+/** The logo mark, traced from the supplied logo (naris-new-logo.png): a notched block and two rising
+ *  squares in currentColor, with the accent square in red. Set --mark-accent to recolour it. */
 const logoMark = (cls = 'h-9 w-auto') =>
-  `<svg class="${cls}" viewBox="0 0 1286 1130" aria-hidden="true" focusable="false" fill="currentColor"><path d="M0 82h937v241h197v807H0z"/><rect x="990" width="296" height="269"/></svg>`;
+  `<svg class="${cls}" viewBox="226 228 629 624" aria-hidden="true" focusable="false" fill="currentColor"><path d="M226 513h288v60h94v279H226z"/><path fill="var(--mark-accent, #EF252B)" d="M538 398h146v150H538z"/><path d="M685 292h103v94H685zM800 228h55v52h-55z"/></svg>`;
 
 const logo = (extra = '') => `
-  <a href="${rel('/')}" class="group inline-flex items-center gap-3 ${extra}">
-    ${logoMark()}
+  <a href="${rel('/')}" class="group inline-flex items-center gap-4 text-sun ${extra}">
+    ${logoMark('h-14 w-auto')}
     <span class="flex flex-col font-sans text-[0.68rem] font-semibold uppercase leading-[1.35] tracking-[0.32em]">
       <span>Narris</span><span>International</span>
     </span>
     <span class="sr-only">, home</span>
   </a>`;
 
-/** Header logo: mark plus text outside it; white over the dark hero, Dark Azure once the bar turns white (follows currentColor). */
+/** Header logo: mark plus wordmark. Black with a red accent square, on the yellow header. */
 const headerLogo = () => `
   <a href="${rel('/')}" class="group relative inline-flex items-center">
     <span class="logo-light inline-flex items-center gap-3.5">
@@ -64,8 +65,8 @@ function renderHeader() {
         <button type="button" class="nav-link" aria-expanded="false" aria-haspopup="true" aria-controls="dd-${item.label.replace(/\W+/g, '')}" ${childActive ? 'data-active="true"' : ''}>
           ${item.label} ${icon.chevron}
         </button>
-        <ul id="dd-${item.label.replace(/\W+/g, '')}" class="invisible absolute left-0 top-full mt-1 min-w-[12rem] translate-y-1 rounded-xl border border-azure/10 bg-white py-2 opacity-0 shadow-xl transition duration-200 data-[open=true]:visible data-[open=true]:translate-y-0 data-[open=true]:opacity-100" data-menu>
-          ${item.children.map((c) => `<li><a class="block px-5 py-2.5 text-sm font-semibold text-azure transition hover:bg-warm" href="${rel(c.href)}" ${isActive(c.href) ? 'aria-current="page"' : ''}>${c.label}</a></li>`).join('')}
+        <ul id="dd-${item.label.replace(/\W+/g, '')}" class="invisible absolute left-0 top-full mt-1 min-w-[12rem] translate-y-1 rounded-xl border border-ink/10 bg-white py-2 opacity-0 shadow-xl transition duration-200 data-[open=true]:visible data-[open=true]:translate-y-0 data-[open=true]:opacity-100" data-menu>
+          ${item.children.map((c) => `<li><a class="block px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-paper" href="${rel(c.href)}" ${isActive(c.href) ? 'aria-current="page"' : ''}>${c.label}</a></li>`).join('')}
         </ul>
       </li>`;
   };
@@ -78,7 +79,7 @@ function renderHeader() {
       <li class="border-b border-white/10 py-4">
         <p class="font-serif text-2xl">${item.label}</p>
         <ul class="mt-3 space-y-1 pl-1">
-          ${item.children.map((c) => `<li><a class="block py-1.5 text-base text-azure-200 hover:text-white" href="${rel(c.href)}">${c.label}</a></li>`).join('')}
+          ${item.children.map((c) => `<li><a class="block py-1.5 text-base text-ink-200 hover:text-white" href="${rel(c.href)}">${c.label}</a></li>`).join('')}
         </ul>
       </li>`;
   };
@@ -93,7 +94,7 @@ function renderHeader() {
           <ul class="flex items-center gap-0.5">${config.nav.map(desktopItem).join('')}</ul>
         </nav>
         <div class="flex items-center gap-3">
-          <a href="tel:${config.contact.phoneIntl}" class="hidden items-center gap-2 px-2 text-sm text-white/90 transition hover:text-white xl:inline-flex" aria-label="Call ${config.contact.phone}">
+          <a href="tel:${config.contact.phoneIntl}" class="hidden items-center gap-2 px-2 text-sm text-ink transition hover:text-signal-600 xl:inline-flex" aria-label="Call ${config.contact.phone}">
             ${icon.phone}
           </a>
           <a href="${rel(config.quoteCta.href)}" class="btn btn-primary hidden !px-5 !py-2.5 sm:inline-flex">${config.quoteCta.label}</a>
@@ -102,11 +103,11 @@ function renderHeader() {
       </div>
     </div>
 
-    <div id="mobile-overlay" class="fixed inset-0 z-[60] bg-azure/60 opacity-0 transition-opacity duration-300 pointer-events-none" aria-hidden="true"></div>
+    <div id="mobile-overlay" class="fixed inset-0 z-[60] bg-ink/60 opacity-0 transition-opacity duration-300 pointer-events-none" aria-hidden="true"></div>
     <div id="mobile-panel" role="dialog" aria-modal="true" aria-label="Menu" inert
-         class="fixed inset-y-0 right-0 z-[70] flex w-[min(24rem,100%)] translate-x-full flex-col overflow-y-auto bg-azure px-6 pb-8 pt-5 text-white transition-transform duration-300 ease-calm">
+         class="fixed inset-y-0 right-0 z-[70] flex w-[min(24rem,100%)] translate-x-full flex-col overflow-y-auto bg-ink px-6 pb-8 pt-5 text-white transition-transform duration-300 ease-calm">
       <div class="flex items-center justify-between">
-        <span class="text-xs uppercase tracking-widest2 text-azure-300">Menu</span>
+        <span class="text-xs uppercase tracking-widest2 text-ink-300">Menu</span>
         <button type="button" class="-mr-2 p-2" id="menu-close" aria-label="Close menu">${icon.close}</button>
       </div>
       <nav aria-label="Mobile" class="mt-4">
@@ -203,22 +204,22 @@ function renderFooter() {
   const social = Object.entries(c.social).filter(([, v]) => v);
   const year = new Date().getFullYear();
   el.innerHTML = `
-    <footer class="border-t border-white/10 bg-azure text-white">
+    <footer class="border-t border-white/10 bg-ink text-white">
       <div class="container-x grid gap-12 py-16 md:grid-cols-12">
         <div class="md:col-span-5">
           ${logo()}
-          <p class="mt-6 max-w-sm text-sm leading-relaxed text-azure-200">A research-informed brand strategy consultancy and design agency</p>
-          <p class="mt-4 max-w-sm text-sm leading-relaxed text-azure-300">Conversations with Narris are treated as confidential.</p>
+          <p class="mt-6 max-w-sm text-sm leading-relaxed text-ink-200">A research-informed brand strategy consultancy and design agency</p>
+          <p class="mt-4 max-w-sm text-sm leading-relaxed text-ink-300">Conversations with Narris are treated as confidential.</p>
         </div>
         <nav aria-label="Footer" class="md:col-span-3">
-          <h2 class="font-sans text-xs font-medium uppercase tracking-widest2 !text-azure-300">Explore</h2>
+          <h2 class="font-sans text-xs font-medium uppercase tracking-widest2 !text-ink-300">Explore</h2>
           <ul class="mt-5 space-y-2.5 text-sm">
-            ${config.footerLinks.map((l) => `<li><a class="text-azure-200 transition hover:text-white" href="${rel(l.href)}">${l.label}</a></li>`).join('')}
+            ${config.footerLinks.map((l) => `<li><a class="text-ink-200 transition hover:text-white" href="${rel(l.href)}">${l.label}</a></li>`).join('')}
           </ul>
         </nav>
         <div class="md:col-span-4">
-          <h2 class="font-sans text-xs font-medium uppercase tracking-widest2 !text-azure-300">Contact</h2>
-          <ul class="mt-5 space-y-2.5 text-sm text-azure-200">
+          <h2 class="font-sans text-xs font-medium uppercase tracking-widest2 !text-ink-300">Contact</h2>
+          <ul class="mt-5 space-y-2.5 text-sm text-ink-200">
             <li><a class="transition hover:text-white" href="tel:${c.phoneIntl}">${c.phone}</a></li>
             <li><a class="transition hover:text-white" href="${c.whatsapp}" rel="noopener" target="_blank">WhatsApp</a></li>
             <li><a class="break-all transition hover:text-white" href="mailto:${c.email}">${c.email}</a></li>
@@ -226,12 +227,12 @@ function renderFooter() {
             ${c.address ? `<li>${c.address}</li>` : ''}
             ${c.hours ? `<li>${c.hours}</li>` : ''}
           </ul>
-          <p class="mt-4 text-sm text-azure-300">${c.reachLine}</p>
-          ${social.length ? `<ul class="mt-5 flex flex-wrap gap-4 text-sm">${social.map(([k, v]) => `<li><a class="capitalize text-azure-200 hover:text-white" href="${v}" rel="noopener" target="_blank">${k}</a></li>`).join('')}</ul>` : ''}
+          <p class="mt-4 text-sm text-ink-300">${c.reachLine}</p>
+          ${social.length ? `<ul class="mt-5 flex flex-wrap gap-4 text-sm">${social.map(([k, v]) => `<li><a class="capitalize text-ink-200 hover:text-white" href="${v}" rel="noopener" target="_blank">${k}</a></li>`).join('')}</ul>` : ''}
         </div>
       </div>
       <div class="border-t border-white/10">
-        <div class="container-x flex flex-col gap-2 py-6 text-xs text-azure-300 sm:flex-row sm:items-center sm:justify-between">
+        <div class="container-x flex flex-col gap-2 py-6 text-xs text-ink-300 sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; ${year} ${config.brand.name}. All rights reserved.</p>
           <a class="hover:text-white" href="privacy.html">Privacy</a>
         </div>
@@ -242,10 +243,10 @@ function renderFooter() {
 function renderConversion() {
   const c = config.contact;
   const mobile = document.createElement('div');
-  mobile.className = 'fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-white/10 bg-azure text-white md:hidden';
+  mobile.className = 'fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-white/10 bg-ink text-white md:hidden';
   mobile.setAttribute('role', 'navigation');
   mobile.setAttribute('aria-label', 'Quick contact');
-  const cell = 'flex flex-col items-center justify-center gap-0.5 py-2.5 text-[0.7rem] font-medium tracking-wide transition active:bg-azure-700';
+  const cell = 'flex flex-col items-center justify-center gap-0.5 py-2.5 text-[0.7rem] font-medium tracking-wide transition active:bg-ink-700';
   mobile.innerHTML = `
     <a class="${cell}" href="tel:${c.phoneIntl}">${icon.phone}<span>Call</span></a>
     <a class="${cell} border-x border-white/10" href="${c.whatsapp}" rel="noopener" target="_blank">${icon.whatsapp}<span>WhatsApp</span></a>
@@ -258,7 +259,7 @@ function renderConversion() {
   fab.target = '_blank';
   fab.rel = 'noopener';
   fab.setAttribute('aria-label', 'Chat on WhatsApp');
-  fab.className = 'fixed bottom-6 right-6 z-40 hidden h-14 w-14 items-center justify-center rounded-full bg-azure text-white ring-1 ring-white/40 shadow-[0_10px_30px_-8px_rgba(22,43,58,0.6)] transition duration-300 hover:scale-105 md:flex';
+  fab.className = 'fixed bottom-6 right-6 z-40 hidden h-14 w-14 items-center justify-center rounded-full bg-ink text-sun ring-2 ring-sun shadow-[0_10px_30px_-8px_rgba(0,0,0,0.6)] transition duration-300 hover:scale-105 md:flex';
   fab.innerHTML = icon.whatsapp.replace('width="20" height="20"', 'width="26" height="26"');
   document.body.append(fab);
 }
@@ -270,9 +271,9 @@ function renderCookieNotice() {
   const n = document.createElement('div');
   n.setAttribute('role', 'region');
   n.setAttribute('aria-label', 'Cookie notice');
-  n.className = 'fixed inset-x-4 bottom-20 z-50 mx-auto max-w-xl rounded-2xl bg-white p-5 pr-12 text-sm text-azure shadow-2xl md:bottom-6 md:left-6 md:right-auto';
+  n.className = 'fixed inset-x-4 bottom-20 z-50 mx-auto max-w-xl rounded-2xl bg-white p-5 pr-12 text-sm text-ink shadow-2xl md:bottom-6 md:left-6 md:right-auto';
   n.innerHTML = `<p>This site uses only essential cookies. See our <a class="underline" href="privacy.html">privacy notice</a>.</p>
-    <button type="button" aria-label="Close cookie notice" class="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full text-azure hover:bg-warm"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button>`;
+    <button type="button" aria-label="Close cookie notice" class="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full text-ink hover:bg-paper"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button>`;
   n.querySelector('button').addEventListener('click', () => {
     try { localStorage.setItem('narris-cookie-ack', '1'); } catch { /* ignore */ }
     n.remove();

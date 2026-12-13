@@ -36,7 +36,7 @@ export async function initFaqs() {
         </button>
       </h3>
       <div id="faq-a-${i}" role="region" aria-labelledby="faq-q-${i}" hidden>
-        <p class="pb-6 text-lg leading-relaxed text-azure/85">${esc(f.answer)}</p>
+        <p class="pb-6 text-lg leading-relaxed text-ink/85">${esc(f.answer)}</p>
       </div>
     </div>`).join('');
 
@@ -63,9 +63,9 @@ export async function initCareers() {
   const roles = (await loadJSON('data/careers.json')).filter((r) => r.published === true && r.title && !(r.sample && !config.flags.showSamples));
   if (!roles.length) { page.querySelector('[data-roles-empty]').hidden = false; return; }
   page.querySelector('[data-roles]').innerHTML = roles.map((r) => `
-    <li class="border border-azure/15 bg-white p-6">
+    <li class="border border-ink/15 bg-white p-6">
       <p class="eyebrow">${esc([r.type, r.location].filter(Boolean).join(' · '))}${r.sample ? ' · Sample' : ''}</p>
       <h3 class="mt-2 font-serif text-2xl">${esc(r.title)}</h3>
-      ${r.summary ? `<p class="mt-3 text-azure/80">${esc(r.summary)}</p>` : ''}
+      ${r.summary ? `<p class="mt-3 text-ink/80">${esc(r.summary)}</p>` : ''}
     </li>`).join('');
 }

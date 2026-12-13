@@ -68,8 +68,8 @@ function mailtoHref(data) {
 function show(form, kind, html) {
   const box = form.querySelector('[data-form-status]');
   if (!box) return;
-  const dark = !!form.closest('.bg-azure');
-  const tone = dark ? (kind === 'ok' ? 'border-warm bg-white/10' : 'border-[#ffb8a8] bg-white/10') : (kind === 'ok' ? 'border-azure bg-white' : 'border-[#a3341f] bg-white text-[#a3341f]');
+  const dark = !!form.closest('.bg-ink');
+  const tone = dark ? (kind === 'ok' ? 'border-paper bg-white/10' : 'border-[#ff9b9e] bg-white/10') : (kind === 'ok' ? 'border-ink bg-white' : 'border-[#D71920] bg-white text-[#D71920]');
   box.className = `mt-5 border-l-2 px-4 py-3 text-sm ${tone}`;
   box.innerHTML = html;
   box.hidden = false;

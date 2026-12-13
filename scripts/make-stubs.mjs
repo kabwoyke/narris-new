@@ -33,13 +33,13 @@ const page = (title, phase) => `<!doctype html>
   <title>${title} | Narris International</title>
   <meta name="description" content="Narris International is a research-informed strategy advisory focused on positioning, stakeholder understanding and strategic communication.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#162b3a">
+  <meta name="theme-color" content="#FFE500">
   <link rel="icon" type="image/png" href="assets/logo/narris-logo-bg.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Fonts load without blocking first paint (display=swap) -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"></noscript>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="modulepreload" href="js/main.js">
   <link rel="modulepreload" href="js/components.js">
@@ -50,7 +50,7 @@ const page = (title, phase) => `<!doctype html>
   <a href="#main" class="skip-link">Skip to content</a>
   <div id="site-header">
     <noscript>
-      <nav aria-label="Primary" class="bg-azure px-5 py-4 text-sm text-white">
+      <nav aria-label="Primary" class="bg-ink px-5 py-4 text-sm text-white">
         <a href="./" class="font-semibold uppercase tracking-widest2">Narris International</a>
         <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-2">
           <li><a href="services.html">What we do</a></li><li><a href="about.html#approach">How we do it</a></li>

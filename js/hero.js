@@ -49,14 +49,14 @@ function buildMotif() {
   svg.innerHTML = `
     <defs>
       <linearGradient id="ray-grad" x1="0" x2="1" y1="0" y2="0">
-        <stop offset="0" stop-color="#ebe6e4" stop-opacity="0"/>
-        <stop offset=".12" stop-color="#f1eeec" stop-opacity=".95"/>
-        <stop offset="1" stop-color="#ebe6e4" stop-opacity="1"/>
+        <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+        <stop offset=".12" stop-color="#000000" stop-opacity=".95"/>
+        <stop offset="1" stop-color="#000000" stop-opacity="1"/>
       </linearGradient>
       <filter id="ray-blur" x="-5%" y="-300%" width="110%" height="700%"><feGaussianBlur stdDeviation="5"/></filter>
     </defs>
     <g id="motif-ray">
-      <rect class="glow" x="0" y="${cy - 5}" width="${w}" height="10" fill="#ebe6e4" opacity=".55" filter="url(#ray-blur)"/>
+      <rect class="glow" x="0" y="${cy - 5}" width="${w}" height="10" fill="#000000" opacity=".55" filter="url(#ray-blur)"/>
       <rect class="core" x="0" y="${cy - MOTIF.rayH / 2}" width="${w}" height="${MOTIF.rayH}" fill="url(#ray-grad)"/>
     </g>
     <g id="motif-cards"></g>`;
@@ -82,7 +82,7 @@ function buildMotif() {
     const gEl = document.createElementNS(SVGNS, 'g');
     gEl.dataset.card = String(i);
     gEl.dataset.x = String(x);
-    gEl.innerHTML = `<path fill-rule="evenodd" fill="#ebe6e4" fill-opacity="${0.07 + i * 0.012}" stroke="#ebe6e4" stroke-opacity="${0.28 + i * 0.04}" stroke-width="1"
+    gEl.innerHTML = `<path fill-rule="evenodd" fill="#000000" fill-opacity="${0.07 + i * 0.012}" stroke="#000000" stroke-opacity="${0.28 + i * 0.04}" stroke-width="1"
       d="M${x + 6} ${y}h${cw - 12}a6 6 0 0 1 6 6v${ch - 12}a6 6 0 0 1-6 6h${-(cw - 12)}a6 6 0 0 1-6-6v${-(ch - 12)}a6 6 0 0 1 6-6z ${holes.join(' ')}"/>`;
     g.append(gEl);
     cardEls.push(gEl);
@@ -132,9 +132,9 @@ function animateMotif({ cards, ray }) {
 /* ---------- slide 4: concentric insight rings ---------- */
 
 const ringsSVG = () => `
-  <svg class="rings h-auto w-full" viewBox="0 0 600 600" aria-hidden="true" focusable="false" fill="none" stroke="#ebe6e4">
+  <svg class="rings h-auto w-full" viewBox="0 0 600 600" aria-hidden="true" focusable="false" fill="none" stroke="#000000">
     ${[56, 112, 168, 224, 280].map((r, k) => `<circle style="--k:${k}" cx="300" cy="300" r="${r}" stroke-opacity="${0.5 - k * 0.07}" stroke-width="${k === 0 ? 1.6 : 1}"/>`).join('')}
-    <circle cx="300" cy="300" r="5" fill="#ebe6e4" stroke="none"/>
+    <circle cx="300" cy="300" r="5" fill="#000000" stroke="none"/>
   </svg>`;
 
 /* ---------- build ---------- */
@@ -165,12 +165,13 @@ export function initHero() {
     const img = photo && config.images[s.image];
     const hasVisual = s.visual === 'motif' || s.visual === 'rings';
     const long = s.headline.length > 90;
+    const veryLong = s.headline.length > 160;
     const short = s.headline.length < 40;
-    const size = short ? 'text-5xl sm:text-6xl lg:text-7xl' : long ? 'text-[1.5rem] sm:text-4xl lg:text-[2.9rem]' : 'text-[1.75rem] sm:text-5xl lg:text-6xl';
+    const size = short ? 'text-5xl sm:text-6xl lg:text-7xl' : veryLong ? 'text-[1.4rem] sm:text-3xl lg:text-[2.1rem]' : long ? 'text-[1.5rem] sm:text-4xl lg:text-[2.5rem]' : 'text-[1.75rem] sm:text-5xl lg:text-6xl';
     const support = s.support.length > 1
-      ? `<ul class="hero-anim mt-6 space-y-2.5 text-base leading-relaxed tracking-[0.01em] text-azure-200 sm:text-lg" style="--i:2">${s.support.map((q) => `<li class="flex gap-3"><span aria-hidden="true" class="mt-[0.7em] h-px w-5 shrink-0 bg-azure-300"></span>${esc(q)}</li>`).join('')}</ul>`
+      ? `<ul class="hero-anim mt-6 space-y-2.5 text-base leading-relaxed tracking-[0.01em] text-ink sm:text-lg" style="--i:2">${s.support.map((q) => `<li class="flex gap-3"><span aria-hidden="true" class="mt-[0.7em] h-[3px] w-5 shrink-0 bg-signal"></span>${esc(q)}</li>`).join('')}</ul>`
       : s.support.length === 1
-        ? `<p class="hero-anim mt-6 max-w-xl text-lg leading-relaxed tracking-[0.01em] text-azure-200 sm:text-xl" style="--i:2">${esc(s.support[0])}</p>`
+        ? `<p class="hero-anim mt-5 max-w-xl text-base font-medium leading-relaxed text-ink sm:text-lg" style="--i:2">${esc(s.support[0])}</p>`
         : '';
     const bgClass = img ? '' : 'is-plain';
     const tag = i === 0 ? 'h1' : 'h2'; // first headline is the page h1
@@ -178,13 +179,13 @@ export function initHero() {
       <div class="hero-slide${i === 0 && prerendered ? ' no-intro' : ''}" id="hero-slide-${i}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${total}: ${esc(s.tab)}" data-id="${s.id}">
         <div class="hero-bg ${bgClass}">${img ? pictureHTML(img, { eager: i === 0 }) : ''}</div>
         ${hasVisual ? `<div class="pointer-events-none absolute inset-y-0 right-0 flex w-full items-center justify-end pr-0 opacity-25 sm:opacity-45 lg:w-[46%] lg:pr-6 lg:opacity-100" aria-hidden="true"><div class="w-[min(40rem,125%)] shrink-0 translate-x-[18%] lg:w-full lg:translate-x-0" data-visual="${s.visual}"></div></div>` : ''}
-        <div class="container-x relative flex h-full items-center pb-32 pt-28 sm:pb-32 sm:pt-24">
-          <div class="${hasVisual ? 'max-w-[44rem]' : 'max-w-4xl'}">
+        <div class="container-x hero-body">
+          <div class="max-w-[44rem] lg:max-w-[52%]">
             ${s.tab === 'Latest report' ? `<p class="eyebrow hero-anim mb-7" style="--i:0">${esc(s.tab)}</p>` : ''}
-            ${s.statement ? `<p class="hero-anim mb-6 font-sans text-xl font-extrabold tracking-[0.01em] text-white sm:text-2xl" style="--i:0"><strong>${esc(s.statement)}</strong></p>` : ''}
-            <${tag} class="hero-anim font-serif font-semibold leading-[1.25] sm:leading-[1.3] tracking-[0.01em] !text-white ${size}" style="--i:1">${esc(s.headline)}</${tag}>
+            ${s.statement ? `<p class="hero-anim mb-6 font-sans text-xl font-extrabold text-ink sm:text-2xl" style="--i:0"><strong>${esc(s.statement)}</strong></p>` : ''}
+            <${tag} class="hero-anim font-serif font-extrabold leading-[1.15] tracking-[-0.03em] ${size}" style="--i:1">${esc(s.headline)}</${tag}>
             ${support}
-            <a class="btn btn-primary hero-anim mt-9" style="--i:3" href="${rel(s.cta.href)}" data-hero-cta>${esc(s.cta.label)} ${ARROW}</a>
+            <a class="btn btn-primary hero-anim mt-7" style="--i:3" href="${rel(s.cta.href)}" data-hero-cta>${esc(s.cta.label)} ${ARROW}</a>
           </div>
         </div>
       </div>`;
@@ -192,21 +193,23 @@ export function initHero() {
 
   root.innerHTML = `
     <p class="sr-only">${esc(config.brand.name)}: ${esc(config.brand.metaDescriptor)}</p>
-    <div id="hero-slides" class="absolute inset-0">${slides.map(slideHTML).join('')}</div>
     <canvas class="hero-canvas" aria-hidden="true"></canvas>
-    <div class="absolute inset-x-0 bottom-0 z-10 pb-[4.75rem] md:pb-6">
-      <div class="container-x flex items-end justify-between gap-6 max-md:justify-end">
-        <ol class="hidden flex-1 grid-cols-5 gap-3 md:grid sm:gap-5 lg:max-w-[60rem]" aria-label="Slides">
-          ${slides.map((s, i) => `<li><button type="button" class="hero-tab w-full" data-tab="${i}" aria-label="${esc(s.tab)}"><span class="bar" aria-hidden="true"><i></i></span></button></li>`).join('')}
-        </ol>
-        <div class="flex shrink-0 items-center gap-1 text-white">
-          <button type="button" class="p-2.5 transition hover:text-azure-200" data-prev aria-label="Previous slide">${CHEV('M12 4 6 10l6 6')}</button>
-          <button type="button" class="p-2.5 transition hover:text-azure-200" data-toggle aria-label="Pause automatic slide rotation" aria-pressed="false"></button>
-          <button type="button" class="p-2.5 transition hover:text-azure-200" data-next aria-label="Next slide">${CHEV('m8 4 6 6-6 6')}</button>
+    <div id="hero-slides">${slides.map(slideHTML).join('')}</div>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 pb-[4.75rem] md:pb-6">
+      <div class="container-x">
+        <div class="pointer-events-auto flex items-center gap-4 md:max-lg:pr-20 lg:max-w-[52%]">
+          <ol class="hidden flex-1 grid-cols-5 gap-2 md:grid" aria-label="Slides">
+            ${slides.map((s, i) => `<li><button type="button" class="hero-tab w-full" data-tab="${i}" aria-label="${esc(s.tab)}"><span class="bar" aria-hidden="true"><i></i></span></button></li>`).join('')}
+          </ol>
+          <div class="flex shrink-0 items-center gap-1 text-ink">
+            <button type="button" class="p-2.5 transition hover:text-signal-600" data-prev aria-label="Previous slide">${CHEV('M12 4 6 10l6 6')}</button>
+            <button type="button" class="p-2.5 transition hover:text-signal-600" data-toggle aria-label="Pause automatic slide rotation" aria-pressed="false"></button>
+            <button type="button" class="p-2.5 transition hover:text-signal-600" data-next aria-label="Next slide">${CHEV('m8 4 6 6-6 6')}</button>
+          </div>
+          <a href="#positioning" class="scroll-cue hidden items-center gap-2 text-[0.65rem] font-semibold uppercase tracking-widest2 text-ink lg:flex" aria-label="Scroll to content"><span>Scroll</span><i></i></a>
         </div>
       </div>
     </div>
-    <a href="#positioning" class="scroll-cue absolute bottom-24 right-10 z-10 hidden flex-col items-center gap-3 text-[0.65rem] uppercase tracking-widest2 text-white/70 transition hover:text-white lg:flex" aria-label="Scroll to content"><span class="[writing-mode:vertical-rl]">Scroll</span><i></i></a>
     <p class="sr-only" id="hero-live" aria-live="polite" aria-atomic="true"></p>`;
 
   const slideEls = [...root.querySelectorAll('.hero-slide')];
