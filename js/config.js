@@ -59,8 +59,6 @@ export const config = {
     },
     { label: 'Perspectives', href: '/case-studies.html' },
     { label: 'NarGens', href: '/nargens.html' },
-    { label: 'FAQs', href: '/faqs.html' },
-    { label: 'Contact', href: '/contact.html' },
   ],
 
   footerLinks: [
@@ -87,100 +85,9 @@ export const config = {
   ],
 
 
-  hero: {
-    intervalMs: 5000, // time each slide stays before advancing (ms)
-    // Optional: real footage for slide 1 instead of the SVG alignment motif.
-    // { webm: '/assets/video/alignment.webm', mp4: '/assets/video/alignment.mp4', poster: '/assets/images/alignment-poster.jpg' }
-    heroVideo: null,
-    // Client wording (revised hero document, Phase 2) is used EXACTLY.
-    slides: [
-      {
-        id: 'positioning',
-        tab: 'Positioning',
-        headline:
-          'Positioning begins long before the first interaction, in the shaping of the perceptions, expectations, and associations through which a brand is understood.',
-        support: ['Are you intentionally shaping that perception, or leaving it to chance?'],
-        cta: { label: "Become your customer's obvious choice", href: '/service-strategy.html' },
-        visual: 'photo',
-        image: 'slide4',
-      },
-      {
-        id: 'shared-understanding',
-        tab: 'Shared understanding',
-        headline:
-          'We believe a vision can only achieve its full potential when the people responsible for bringing it to life share a common understanding of it.',
-        support: [
-          'Is your vision consistently understood across your organization, and does it connect meaningfully with the people the business exists to serve?',
-        ],
-        cta: { label: 'Build a shared understanding', href: '/service-strategy.html' },
-        // Client feedback: the alignment animation was dropped in favour of a background photo, like the other slides.
-        visual: 'photo',
-        image: 'slide1',
-      },
-      {
-        id: 'communication',
-        tab: 'Communication',
-        headline: 'We define communication as a strategic mechanism for achieving outcomes, not expression for its own sake.',
-        support: ['What does it take to truly “speak to your audience’s hearts?”'],
-        // D4: client's exact CTA kept. Suggested alternative: "Let us shape your narrative".
-        cta: { label: 'Let us tell your story', href: '/service-brand-communication.html' },
-        visual: 'photo',
-        image: 'slide2',
-      },
-      {
-        id: 'gen-z',
-        tab: 'NarGens',
-        // Client wording (Nargens comments.docx): bold statement above the question.
-        statement: 'Think with Narris, Grow with Narris',
-        headline: 'What if the intelligence that helps powerful institutions make better decisions became accessible, affordable, and genuinely useful to the young people making decisions about their own futures?',
-        support: [],
-        // TODO(client): scope of NarGens is unconfirmed (D5)
-        cta: { label: 'Experience research differently', href: '/nargens.html' },
-        visual: 'photo',
-        image: 'slide5',
-      },
-      {
-        id: 'report',
-        tab: 'Latest report',
-        // TODO(client): placeholder slide, reserved for the latest strategic report. Replace the question,
-        // image and CTA link (currently the Insights page) when the report is ready.
-        headline: 'How are brands positioning themselves to win consumer preference this coming holiday season?',
-        support: [],
-        cta: { label: 'Find out now', href: '/case-studies.html' },
-        visual: 'photo',
-        image: 'slide3',
-      },
-    ],
-  },
-
   // Image sources. Swap the `src` (or point to /assets/images/...) to change any image.
-  // TODO(client): all placeholders. Slide 2 should match the MOOD of Untold Research without copying its imagery (D3).
+  // TODO(client): all placeholders.
   images: {
-    slide1: {
-      src: unsplash('1758691737543-09a1b2b715fa'),
-      alt: 'A multiracial group of colleagues in relaxed conversation by a window.',
-      width: 2000, height: 1333,
-    },
-    slide2: {
-      src: unsplash('1573167710701-35950a41e251'),
-      alt: 'Black women executives in a meeting room, one speaking while the other listens.',
-      width: 2000, height: 1333,
-    },
-    slide3: {
-      src: unsplash('1758876202980-0a28b744fb24'),
-      alt: 'A Black woman and a colleague talking through a laptop screen together at a desk.',
-      width: 2000, height: 1333,
-    },
-    slide4: {
-      src: unsplash('1573496130488-f3bd89d03653'),
-      alt: 'A Black woman professional at a meeting table, attentive and mid-conversation.',
-      width: 2000, height: 1333,
-    },
-    slide5: {
-      src: unsplash('1631131431211-4f768d89087d'),
-      alt: 'A confident young African business leader in a blue suit, smiling outdoors.',
-      width: 2000, height: 1333,
-    },
     // Perspectives article thumbnails: a pool of Unsplash photo ids, shuffled on each page load so cards get random images.
     // TODO(client): placeholders. Add or remove ids freely; an article can still set its own `image` in data/articles.json.
     articles: [
@@ -220,8 +127,6 @@ export const config = {
     showSamples: false,
     // Visible "Draft" notes on pages awaiting client sign-off (NarGens). Set false at launch.
     showDraftNotes: true,
-    // Drifting-points canvas in the hero.
-    showNetwork: true,
     // Cookie notice scaffold. Live since Phase 4 (privacy policy exists).
     showCookieNotice: true,
   },

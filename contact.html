@@ -79,8 +79,8 @@
           </ul>
         </div>
 
-        <div class="reveal rounded-3xl bg-paper p-6 sm:p-10 lg:col-span-8" style="--d:120ms">
-          <h2 id="form-h" class="font-serif text-2xl">Send us a message</h2>
+        <div class="reveal rounded-3xl bg-ink p-6 text-white sm:p-10 lg:col-span-8" style="--d:120ms">
+          <h2 id="form-h" class="font-serif text-2xl !text-white">Send us a message</h2>
           <form data-narris-form="contact" novalidate class="mt-8 grid gap-5 sm:grid-cols-2" aria-label="Contact form">
             <div><label for="c-name" class="mb-2 block text-sm font-semibold">Name <span aria-hidden="true">*</span></label><input id="c-name" name="name" type="text" class="field" autocomplete="name" required><p id="c-name-err" class="field-error" data-error-for="name" hidden></p></div>
             <div><label for="c-org" class="mb-2 block text-sm font-semibold">Organisation</label><input id="c-org" name="organisation" type="text" class="field" autocomplete="organization"></div>
@@ -91,11 +91,11 @@
             <div class="sm:col-span-2"><label for="c-message" class="mb-2 block text-sm font-semibold">How can we help? <span aria-hidden="true">*</span></label><textarea id="c-message" name="message" rows="5" class="field" required></textarea><p id="c-message-err" class="field-error" data-error-for="message" hidden></p></div>
             <div class="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true"><label>Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
             <div class="sm:col-span-2">
-              <label class="flex items-start gap-3 text-sm"><input type="checkbox" name="quote" class="mt-1 h-4 w-4 accent-[#000000]"> <span><strong>Request a quotation.</strong> Quotations are provided on request.</span></label>
+              <label class="flex items-start gap-3 text-sm"><input type="checkbox" name="quote" class="mt-1 h-4 w-4 accent-[#FFE500]"> <span><strong>Request a quotation.</strong> Quotations are provided on request.</span></label>
             </div>
             <div class="sm:col-span-2">
               <button type="submit" class="btn btn-primary">Send message</button>
-              <p class="mt-4 text-sm text-ink/70">See our <a class="underline" href="privacy.html">privacy policy</a>.</p>
+              <p class="mt-4 text-sm text-ink-200">See our <a class="underline" href="privacy.html">privacy policy</a>.</p>
               <div data-form-status role="status" tabindex="-1" hidden></div>
             </div>
           </form>

@@ -42,8 +42,6 @@
   <link rel="modulepreload" href="js/main.js">
   <link rel="modulepreload" href="js/components.js">
   <link rel="modulepreload" href="js/config.js">
-  <link rel="modulepreload" href="js/hero.js">
-  <link rel="modulepreload" href="js/network.js">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body data-header="transparent">
@@ -65,17 +63,17 @@
   </div>
 
   <main id="main">
-    <!-- 1. HERO (rendered by js/hero.js from config.hero.slides) -->
-    <section id="hero" class="hero is-booting" role="region" aria-roledescription="carousel" aria-label="Narris International highlights">
-      <!-- Pre-rendered copy of slide 1 so the headline paints immediately (and works without JS).
-           js/hero.js replaces this with the live carousel. Keep in sync with config.hero.slides[0];
-           `npm run validate` checks the headline. -->
-      <div class="container-x hero-body" data-prerender>
-        <div class="max-w-[44rem] lg:max-w-[52%]">
-          <h1 class="font-serif text-[1.5rem] font-extrabold leading-[1.15] tracking-[-0.03em] sm:text-4xl lg:text-[2.5rem]">Positioning begins long before the first interaction, in the shaping of the perceptions, expectations, and associations through which a brand is understood.</h1>
-          <p class="mt-5 max-w-xl text-base font-medium leading-relaxed text-ink sm:text-lg">Are you intentionally shaping that perception, or leaving it to chance?</p>
-          <a class="btn btn-primary mt-7 sm:mt-9" href="service-strategy.html">Become your customer&rsquo;s obvious choice</a>
-        </div>
+    <!-- 1. HERO: stacked headline, solid red quarter circle. -->
+    <section id="hero" class="hero" aria-labelledby="hero-title">
+      <div class="container-x hero-body">
+        <h1 id="hero-title" class="hero-title font-serif">
+          <span class="hero-line"><span style="--i:0">Ideas that</span></span>
+          <span class="hero-line"><span style="--i:1">build</span></span>
+          <span class="hero-line"><span style="--i:2"><em class="hero-mark">brands</em></span></span>
+        </h1>
+      </div>
+      <div class="hero-quarter" aria-hidden="true">
+        <span class="hero-disc"></span>
       </div>
     </section>
 
@@ -178,24 +176,24 @@
     </section>
 
     <!-- 5. STRATEGIC PHILOSOPHY -->
-    <section id="philosophy" class="section bg-paper" aria-labelledby="philosophy-h">
+    <section id="philosophy" class="section bg-ink text-white" aria-labelledby="philosophy-h">
       <div class="container-x">
         <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
           <div class="reveal lg:col-span-7">
-            <p class="eyebrow">Our philosophy</p>
-            <h2 id="philosophy-h" class="h-section mt-4 !font-normal">Potential alone is inadequate to drive success; most organizations still struggle because they are poorly positioned, internally fragmented, misunderstood or disconnected from the people they seek to influence.</h2>
-            <p class="lead mt-10 !font-extrabold text-ink">We bridge the gap between intent and interpretation.</p>
+            <p class="eyebrow !text-sun">Our philosophy</p>
+            <h2 id="philosophy-h" class="h-section mt-4 !font-normal !text-white">Potential alone is inadequate to drive success; most organizations still struggle because they are poorly positioned, internally fragmented, misunderstood or disconnected from the people they seek to influence.</h2>
+            <p class="lead mt-10 !font-extrabold !text-sun">We bridge the gap between intent and interpretation.</p>
           </div>
           <figure class="section-img reveal aspect-[16/10] lg:col-span-5 lg:aspect-[5/4]" data-section-img="philosophy"></figure>
         </div>
 
         <ul class="mt-14 grid gap-5 sm:grid-cols-3" data-stagger>
-          <li class="reveal flex flex-col justify-between rounded-2xl bg-white p-7 shadow-[0_1px_0_rgba(0,0,0,0.06)] sm:p-8"><span aria-hidden="true" class="mb-10 block h-1 w-10 rounded-full bg-ink"></span><p class="font-serif text-2xl font-extrabold leading-tight sm:text-[1.7rem]">Interpretation precedes communication.</p></li>
-          <li class="reveal flex flex-col justify-between rounded-2xl bg-white p-7 shadow-[0_1px_0_rgba(0,0,0,0.06)] sm:p-8"><span aria-hidden="true" class="mb-10 block h-1 w-10 rounded-full bg-ink"></span><p class="font-serif text-2xl font-extrabold leading-tight sm:text-[1.7rem]">Listening precedes positioning.</p></li>
-          <li class="reveal flex flex-col justify-between rounded-2xl bg-white p-7 shadow-[0_1px_0_rgba(0,0,0,0.06)] sm:p-8"><span aria-hidden="true" class="mb-10 block h-1 w-10 rounded-full bg-ink"></span><p class="font-serif text-2xl font-extrabold leading-tight sm:text-[1.7rem]">Understanding precedes influence.</p></li>
+          <li class="reveal flex flex-col justify-between rounded-2xl bg-sun p-7 text-ink sm:p-8"><span aria-hidden="true" class="mb-10 block h-1 w-10 rounded-full bg-ink"></span><p class="font-serif text-2xl font-extrabold leading-tight sm:text-[1.7rem]">Interpretation precedes communication.</p></li>
+          <li class="reveal flex flex-col justify-between rounded-2xl bg-sun p-7 text-ink sm:p-8"><span aria-hidden="true" class="mb-10 block h-1 w-10 rounded-full bg-ink"></span><p class="font-serif text-2xl font-extrabold leading-tight sm:text-[1.7rem]">Listening precedes positioning.</p></li>
+          <li class="reveal flex flex-col justify-between rounded-2xl bg-sun p-7 text-ink sm:p-8"><span aria-hidden="true" class="mb-10 block h-1 w-10 rounded-full bg-ink"></span><p class="font-serif text-2xl font-extrabold leading-tight sm:text-[1.7rem]">Understanding precedes influence.</p></li>
         </ul>
 
-        <div class="reveal mt-5 rounded-3xl bg-white p-7 sm:p-12">
+        <div class="reveal mt-5 rounded-3xl bg-white p-7 text-ink sm:p-12">
           <p class="reveal max-w-2xl text-xl font-semibold leading-relaxed text-ink sm:text-2xl">We define communication as a strategic mechanism for achieving outcomes, not expression for its own sake.</p>
 
           <!-- Interactive chain: Clarity > Trust > Alignment > Influence > Meaningful outcomes -->
@@ -213,7 +211,7 @@
               <p id="chain-p2" class="font-serif text-3xl leading-snug sm:text-4xl" hidden>Trust creates alignment.</p>
               <p id="chain-p3" class="font-serif text-3xl leading-snug sm:text-4xl" hidden>Alignment creates influence.</p>
               <p id="chain-p4" class="font-serif text-3xl leading-snug sm:text-4xl" hidden>And influence creates meaningful outcomes.</p>
-              <p id="chain-p5" class="font-serif text-3xl leading-snug sm:text-4xl" hidden>Communication, as a strategic mechanism for achieving outcomes.</p>
+              <p id="chain-p5" class="font-serif text-3xl leading-snug sm:text-4xl" hidden>We define communication as a strategic mechanism for achieving outcomes, not expression for its own sake.</p>
             </div>
             <noscript><p class="mt-6 font-serif text-2xl">Clarity creates trust. Trust creates alignment. Alignment creates influence.  influence creates meaningful outcomes.</p></noscript>
           </div>
@@ -264,24 +262,6 @@
       </div>
     </section>
 
-    <!-- 9. WHO WE SERVE -->
-    <section id="serve" class="section" aria-labelledby="serve-h">
-      <div class="container-x">
-        <div class="reveal max-w-2xl">
-          <p class="eyebrow">Who we serve</p>
-          <h2 id="serve-h" class="h-section mt-4">Leaders who carry complex ideas and need them understood.</h2>
-        </div>
-        <!-- TODO(client): approve the supporting lines on these three cards -->
-        <div class="mt-14 grid gap-10 lg:grid-cols-12 lg:gap-14">
-        <figure class="section-img reveal lg:col-span-5 lg:sticky lg:top-28 lg:self-start aspect-[16/10] lg:aspect-[4/5]" data-section-img="serve"></figure>
-        <ul class="grid gap-5 lg:col-span-7" data-stagger>
-          <li class="reveal border border-ink/15 p-8"><h3 class="font-serif text-2xl leading-snug">C-suite and leaders in private corporations</h3><p class="mt-3 text-ink/75">Executives shaping strategy, reputation and direction.</p></li>
-          <li class="reveal border border-ink/15 p-8"><h3 class="font-serif text-2xl leading-snug">Leaders in NGOs and mission-driven organisations</h3><p class="mt-3 text-ink/75">Teams whose work depends on being clearly understood.</p></li>
-          <li class="reveal border border-ink/15 p-8"><h3 class="font-serif text-2xl leading-snug">Business owners and founders</h3><p class="mt-3 text-ink/75">People building something and defining how it is seen.</p></li>
-        </ul>
-        </div>
-      </div>
-    </section>
 
     <!-- 10. INSIGHTS: hidden until case-studies.json has publishable entries -->
     <section id="insights" class="section bg-paper" aria-labelledby="insights-h" hidden>
@@ -304,21 +284,21 @@
     </section>
 
     <!-- 12. FINAL CTA BAND -->
-    <section id="contact" class="section bg-ink text-white" aria-labelledby="contact-h">
+    <section id="contact" class="section bg-sun text-ink" aria-labelledby="contact-h">
       <div class="container-x grid gap-14 lg:grid-cols-12">
         <div class="reveal lg:col-span-5">
           <p class="eyebrow">Get in touch</p>
           <h2 id="contact-h" class="h-section mt-4">Begin with a conversation.</h2>
           <p class="lead mt-5" data-cfg-text="contact.reachLine"></p>
           <ul class="mt-9 space-y-4">
-            <li><span class="block text-xs uppercase tracking-widest2 text-ink-300">Call</span><a class="font-serif text-2xl underline decoration-ink-300 decoration-1 underline-offset-8 hover:decoration-white" data-cfg-tel="contact.phoneIntl" data-cfg-text="contact.phone" href="#"></a></li>
-            <li><span class="block text-xs uppercase tracking-widest2 text-ink-300">WhatsApp</span><a class="font-serif text-2xl underline decoration-ink-300 decoration-1 underline-offset-8 hover:decoration-white" data-cfg-href="contact.whatsapp" target="_blank" rel="noopener" href="#">Start a chat</a></li>
-            <li><span class="block text-xs uppercase tracking-widest2 text-ink-300">Email</span><a class="break-all font-serif text-base underline decoration-ink-300 decoration-1 underline-offset-8 hover:decoration-white sm:text-xl lg:text-base xl:text-lg" data-cfg-mailto="contact.email" data-cfg-text="contact.email" href="#"></a></li>
+            <li><span class="block text-xs uppercase tracking-widest2 text-ink-600">Call</span><a class="font-serif text-2xl underline decoration-ink/40 decoration-1 underline-offset-8 hover:decoration-ink" data-cfg-tel="contact.phoneIntl" data-cfg-text="contact.phone" href="#"></a></li>
+            <li><span class="block text-xs uppercase tracking-widest2 text-ink-600">WhatsApp</span><a class="font-serif text-2xl underline decoration-ink/40 decoration-1 underline-offset-8 hover:decoration-ink" data-cfg-href="contact.whatsapp" target="_blank" rel="noopener" href="#">Start a chat</a></li>
+            <li><span class="block text-xs uppercase tracking-widest2 text-ink-600">Email</span><a class="break-all font-serif text-base underline decoration-ink/40 decoration-1 underline-offset-8 hover:decoration-ink sm:text-xl lg:text-base xl:text-lg" data-cfg-mailto="contact.email" data-cfg-text="contact.email" href="#"></a></li>
           </ul>
           <figure class="section-img reveal mt-10 aspect-[16/10] lg:aspect-[4/3]" data-section-img="contact"></figure>
         </div>
 
-        <div class="reveal lg:col-span-7" style="--d:120ms">
+        <div class="reveal rounded-3xl bg-white p-7 shadow-[0_24px_60px_-30px_rgba(0,0,0,.35)] sm:p-10 lg:col-span-7 lg:self-start" style="--d:120ms">
           <form data-narris-form="enquiry" novalidate class="grid gap-5 sm:grid-cols-2" aria-label="Enquiry form">
             <div>
               <label for="f-name" class="mb-2 block text-sm font-medium">Name <span aria-hidden="true">*</span></label>
@@ -346,11 +326,11 @@
             <!-- Honeypot: hidden from people, tempting to bots -->
             <div class="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true"><label>Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
             <div class="sm:col-span-2">
-              <label class="flex items-start gap-3 text-sm"><input type="checkbox" name="quote" class="mt-1 h-4 w-4 accent-white"> <span>I would like a quotation.</span></label>
+              <label class="flex items-start gap-3 text-sm"><input type="checkbox" name="quote" class="mt-1 h-4 w-4 accent-signal"> <span>I would like a quotation.</span></label>
             </div>
             <div class="sm:col-span-2">
               <button type="submit" class="btn btn-primary">Send enquiry</button>
-              <p class="mt-4 text-xs text-ink-300">By sending this form you agree that we may use these details to reply. See our <a class="underline hover:text-white" href="privacy.html">privacy policy</a>.</p>
+              <p class="mt-4 text-xs text-ink-600">By sending this form you agree that we may use these details to reply. See our <a class="underline hover:text-ink" href="privacy.html">privacy policy</a>.</p>
               <div data-form-status role="status" tabindex="-1" hidden></div>
             </div>
           </form>

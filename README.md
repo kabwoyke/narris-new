@@ -21,19 +21,18 @@ npm run stubs          # (re)creates "In progress" stubs for pages not yet built
 |---|---|
 | Phone, WhatsApp, email, address, hours, social | `js/config.js` -> `contact` (email lives in one place; optional values hide when empty) |
 | Navigation, footer links | `js/config.js` -> `nav`, `footerLinks` |
-| Hero slides (wording, CTAs, images) | `js/config.js` -> `hero.slides`, `images` |
+| Hero headline and red quarter circle | `index.html` (`#hero`), styles in `css/input.css` |
 | Tagline (hero slide 4) | `js/config.js` -> `brand.tagline` |
 | Form endpoint | `js/config.js` -> `forms.endpoint` (Formspree or Web3Forms URL). Empty = `mailto:` fallback |
 | Domain (canonical URLs, Open Graph, sitemap, JSON-LD) | `js/config.js` -> `site.url`, then `npm run seo` |
 | Show sample content | `js/config.js` -> `flags.showSamples` (keep `false` in production) |
-| Hero slide 1 footage instead of the SVG motif | `js/config.js` -> `hero.heroVideo` (`webm`, `mp4`, `poster`) |
 | Colours, fonts | `tailwind.config.js` (then `npm run build`) |
 | Case studies, team, testimonials, FAQs | `data/*.json` |
 
-Home section copy (vision, mission, values, services, philosophy) is static HTML in `index.html` so the page reads without JavaScript and is fully indexable. The pre-rendered hero slide 1 text in `index.html` must match `config.hero.slides[0]`; `npm run validate` checks this.
+Home section copy (vision, mission, values, services, philosophy) is static HTML in `index.html` so the page reads without JavaScript and is fully indexable. 
 
 ### Swapping images and the logo
-- Hero photos are Unsplash placeholders in `config.images`. Point `src` at `/assets/images/your-file.jpg` (or any URL) and update `alt`. Unsplash URLs get `srcset` automatically; local files use the single `src`.
+- Photos are Unsplash placeholders in `config.images`. Point `src` at `/assets/images/your-file.jpg` (or any URL) and update `alt`. Unsplash URLs get `srcset` automatically; local files use the single `src`.
 - The logo mark is an inline SVG traced from `naris-new-logo .png` (`js/components.js` -> `logoMark`). Blocks follow the text colour and the accent square is red (`--mark-accent`). PNG versions and favicons are in `assets/logo` and `assets/icons`.
 - Social share image: `assets/images/og-image.png` (1200 x 630). Favicon: `favicon.ico` and `assets/icons/favicon-*.png`.
 
@@ -82,6 +81,6 @@ Search the code for `TODO(client)`. The consolidated list is in `Claude.md` sect
 
 ## Notes
 - Fonts (Inter) load from Google Fonts with `display=swap`, non-blocking.
-- Motion respects `prefers-reduced-motion`: the carousel starts paused, Ken Burns and the network canvas are off, and the slide 1 motif shows its aligned static state.
+- Motion respects `prefers-reduced-motion`: Ken Burns and other animations are off.
 - The drifting-points canvas switches itself off on low-power devices, data-saver, or if frames drop.
 - Careers CV upload: the page caps files at 5 MB (`MAX_CV_BYTES` in `js/forms.js`). Check this against the limit of whichever form service is chosen (free plans are often smaller). With no endpoint set, the mailto fallback cannot attach files, so it asks the applicant to attach the CV.

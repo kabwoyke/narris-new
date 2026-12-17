@@ -98,7 +98,6 @@ for (const [pageName, html] of pages) for (const m of html.matchAll(/\shref="([^
 }
 const collect = (items) => items.forEach((i) => { hrefs.add(i.href); if (i.children) collect(i.children); });
 collect(config.nav); collect(config.footerLinks);
-config.hero.slides.forEach((s) => hrefs.add(s.cta.href));
 hrefs.add(config.quoteCta.href);
 
 for (const href of hrefs) {
@@ -110,21 +109,6 @@ for (const href of hrefs) {
   if (!pages.has(name)) { fail(`broken link: ${href}`); continue; }
   const built = !pages.get(name).includes('data-stub');
   if (hash && built && !pages.get(name).includes(`id="${hash}"`)) fail(`missing anchor "${hash}" in ${name} (linked as ${href})`);
-}
-
-/* 2b. Pre-rendered hero slide 1 in index.html must match config */
-{
-  const s0 = config.hero.slides[0];
-  const strip = (t) => t.replace(/\s+/g, ' ');
-  if (!strip(pages.get('index.html')).includes(strip(s0.headline))) fail('index.html pre-rendered hero headline is out of sync with config.hero.slides[0]');
-  for (const q of s0.support) if (!pages.get('index.html').includes(q)) fail(`index.html pre-rendered hero line is out of sync: "${q}"`);
-}
-
-/* 2c. Gen Z page opening statement must match hero slide 5 (client's exact wording) */
-{
-  const gz = config.hero.slides.find((x) => x.id === 'gen-z');
-  const flat = (t) => t.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
-  if (gz && !flat(pages.get('nargens.html')).includes(flat(gz.headline))) fail('nargens.html opening statement is out of sync with the gen-z hero slide');
 }
 
 /* 3. Banned words and never-publish guard in visible copy (HTML + config) */

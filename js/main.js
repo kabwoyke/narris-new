@@ -286,7 +286,6 @@ initChain();
 initPlay();
 
 // Page-specific modules, loaded only when their anchor exists.
-if (document.getElementById('hero')) import('./hero.js').then((m) => m.initHero());
 if (document.getElementById('insights') || document.getElementById('credibility')) {
   import('./case-studies.js').then((m) => m.initHomeCredibility());
 }

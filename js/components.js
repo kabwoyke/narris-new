@@ -91,7 +91,7 @@ function renderHeader() {
       <div class="container-x flex h-[4.5rem] items-center justify-between gap-6">
         ${headerLogo()}
         <nav aria-label="Primary" class="hidden shrink-0 xl:block">
-          <ul class="flex items-center gap-0.5">${config.nav.map(desktopItem).join('')}</ul>
+          <ul class="flex items-center gap-4 2xl:gap-7">${config.nav.map(desktopItem).join('')}</ul>
         </nav>
         <div class="flex items-center gap-3">
           <a href="tel:${config.contact.phoneIntl}" class="hidden items-center gap-2 px-2 text-sm text-ink transition hover:text-signal-600 xl:inline-flex" aria-label="Call ${config.contact.phone}">
